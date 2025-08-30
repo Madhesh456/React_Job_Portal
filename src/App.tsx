@@ -1,33 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Provider } from 'react-redux';
 import { store } from './redux/store';
 import JobList from './components/JobList';
+import LandingPage from './components/LandingPage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
 import './styles/JobPortal.css';
 import './App.css';
 
 function App() {
+  const [showJobPortal, setShowJobPortal] = useState(false);
+
+  const handleExploreJobs = () => {
+    setShowJobPortal(true);
+  };
+
+  const handleBackToHome = () => {
+    setShowJobPortal(false);
+  };
+
   return (
     <Provider store={store}>
       <div className="App">
-        <nav className="navbar navbar-dark bg-primary">
-          <div className="container">
-            <span className="navbar-brand mb-0 h1">
-              <i className="bi bi-briefcase me-2"></i>
-              Job Portal
-            </span>
-            <div className="d-flex">
-              <button className="btn btn-outline-light btn-sm">
-                <i className="bi bi-person-circle me-1"></i>
-                Sign In
-              </button>
-            </div>
-          </div>
-        </nav>
-        <main className="main-container">
-          <JobList />
-        </main>
+        {showJobPortal ? (
+          <>
+            <nav className="navbar navbar-dark bg-primary">
+              <div className="container">
+                <span 
+                  className="navbar-brand mb-0 h1 cursor-pointer"
+                  onClick={handleBackToHome}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <i className="bi bi-briefcase me-2"></i>
+                  Job Portal
+                </span>
+                <div className="d-flex">
+                  <button className="btn btn-outline-light btn-sm me-2" onClick={handleBackToHome}>
+                    <i className="bi bi-house me-1"></i>
+                    Home
+                  </button>
+                  <button className="btn btn-outline-light btn-sm">
+                    <i className="bi bi-person-circle me-1"></i>
+                    Sign In
+                  </button>
+                </div>
+              </div>
+            </nav>
+            <main className="main-container">
+              <JobList />
+            </main>
+          </>
+        ) : (
+          <LandingPage onExploreJobs={handleExploreJobs} />
+        )}
         {/* <footer className="bg-dark text-light py-5 mt-5">
           <div className="container">
             <div className="row gy-4">
